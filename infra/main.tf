@@ -53,7 +53,7 @@ resource "proxmox_virtual_environment_container" "ai_demo" {
   }
 
   memory {
-    dedicated = 512
+    dedicated = 1024
   }
 
   disk {

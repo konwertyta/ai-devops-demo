@@ -1,0 +1,28 @@
+name: IaC CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  terraform:
+    name: Terraform fmt + validate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pobranie repozytorium
+        uses: actions/checkout@v4
+
+      - name: Instalacja Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.9.8
+
+      - name: Sprawdzenie formatowania
+        run: terraform -chdir=infra fmt -check -diff
+
+      - name: Inicjalizacja (bez backendu)
+        run: terraform -chdir=infra init -backend=false
+
+      - name: Walidacja konfiguracji
+        run: terraform -chdir=infra validate
